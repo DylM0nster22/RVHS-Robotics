@@ -96,9 +96,9 @@ so they travel with the repository:
 | Not-found page | `dist/404.html` |
 
 The [Torque Pit browser build](https://rvhsrobotics.com/torque-pit/) is served by the
-`rvhs-torque-pit` Worker through a service binding. The website Worker forwards
-`/torque-pit` and its subpaths. Update the game by deploying its Worker separately
-from this site's Git-connected build.
+`rvhs-torque-pit` Worker. The website Worker forwards game asset requests to that
+Worker over HTTPS. Update the game by deploying its Worker separately from this
+site's Git-connected build.
 
 `wrangler.jsonc` is what keeps the deploy clean. Without it, Wrangler defaults to
 the repository root and publishes `tools/`, `source/`, `.openchamber/`, and the

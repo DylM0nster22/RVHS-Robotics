@@ -6,9 +6,6 @@
   "observability": {
     "enabled": true
   },
-  "services": [
-    { "binding": "TORQUE_PIT", "service": "rvhs-torque-pit" }
-  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
