@@ -1,12 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "rvhs-robotics",
+  "main": "./tools/site-worker.mjs",
   "compatibility_date": "2026-11-17",
   "observability": {
     "enabled": true
   },
+  "services": [
+    { "binding": "TORQUE_PIT", "service": "rvhs-torque-pit" }
+  ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/torque-pit", "/torque-pit/*"],
     "not_found_handling": "404-page"
   }
 }
