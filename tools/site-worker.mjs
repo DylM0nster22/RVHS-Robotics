@@ -21,6 +21,10 @@ export default {
     const upstream = new URL(gameOrigin);
     upstream.pathname = url.pathname;
     upstream.search = url.search;
+    if (url.pathname === gamePath + "/api/multiplayer/connect"
+        || url.pathname === gamePath + "/api/multiplayer/ice") {
+      return fetch(new Request(upstream, request));
+    }
     const headers = new Headers({
       "Accept-Encoding": request.cf?.clientAcceptEncoding ?? request.headers.get("Accept-Encoding") ?? "identity",
     });
