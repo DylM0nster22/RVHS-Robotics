@@ -18,7 +18,7 @@ build step required to host it.
 | `about.html` | Club story, student work, meeting details, FAQ |
 | `robots.html` | Current build, CAD and shop photos, build process, shop rules, next steps |
 | `cad.html` | Interactive 3D CAD viewer for the 3lb vertical spinner and the other public combat robots with STEP files |
-| `sponsors.html` | Donate online through Hack Club Bank, live donor wall with names, logos, and levels, why sponsor, parts costs, levels, benefits table, inquiry form, FAQ |
+| `sponsors.html` | Donate through Hack Club Bank, live donor wall, team partners, open-ended in-kind partnerships, cash levels, benefits, inquiry form, FAQ |
 | `gallery.html` | All team photos and flyers from Instagram, with a keyboard-friendly lightbox |
 | `watch.html` | Match video archive: 11 fights from Impact Robotics League #1 2026, plus newer YouTube picks |
 | `join.html` | Student and parent/mentor info, meeting details, interest form, FAQ |
@@ -238,16 +238,50 @@ donor data at all. Nothing needs to be updated by hand for a gift to appear.
 ```
 
 - Keys match the donor name on the HCB ledger (case does not matter).
-- `display` renames the card; `url` links it; `logo` swaps the initials tile for
+- `display` renames the card; `url` links it; `logo` swaps the initials for
   the sponsor's mark. The donor's name stays on the card in every case.
-- `tier` forces a level, which is useful for in-kind sponsors whose cash gifts do
-  not match the level they were promised.
+- `tier` forces a cash level, which is useful when a donor's gift total should be
+  recognized at a different level than the calculated one.
 - `hide: true` removes a card.
+
+For a sponsor that does not have an online cash gift, add an entry to the separate
+`partners` list in the same file, then rebuild:
+
+```json
+"partners": [
+  {
+    "name": "Intech Machine",
+    "display": "Intech Machine",
+    "logo": "assets/img/sponsors/intech-machine.webp",
+    "url": "https://www.intechmachine.com/",
+    "note": "Full-service machining & fabrication",
+    "theme": "dark"
+  }
+]
+```
+
+Each partner supports optional `display`, `logo`, `url`, `note`, `theme`, and `hide`
+fields. Partner cards appear in the **Team partners** block above the cash levels,
+outside the live HCB refresh target, so they stay visible even when the donation
+feed refreshes or fails. They do not imply a cash amount, a cash sponsorship tier,
+or an HCB receipt. Use `"theme": "dark"` for a logo with a black background; the
+default light plaque suits transparent or white-background marks. Only add confirmed
+names and approved logos/links.
+
+The **Materials & in-kind partnerships** section at `sponsors.html#materials`
+invites any useful non-cash contribution, including goods, services, expertise,
+discounts, loans, and access to resources. Examples are explicitly non-exhaustive,
+not fixed sponsorship categories. Its proposal link preselects the inquiry's
+general in-kind option, not the card-payment form. The form also welcomes mixed
+support and other ideas. Recognition is agreed individually.
+Run `python -m unittest discover -s tools -v` to check sponsor configuration,
+partner rendering, and cash donor aggregation.
 
 Put logo files in `assets/img/sponsors/` (see the README there). The logo is the
 $100 Supporter benefit, so add one for a Supporter or higher; donors without a
-file show their initials, so a gift never needs a file to appear. Anonymous gifts
-are grouped into a single "Anonymous" card.
+file show their initials, so a gift never needs a file to appear. Team partner
+logos use the same folder and a wider plaque. Anonymous gifts are grouped into a
+single "Anonymous" card.
 
 The form is an iframe with a fixed height (`930px`, `990px` at 460px wide and below)
 because HCB does not report its content height to the parent page. If HCB changes

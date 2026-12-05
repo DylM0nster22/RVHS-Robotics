@@ -11,6 +11,7 @@ same feed:
 
 Sponsor logos, display names, and links are hand-maintained in
 ``assets/data/donors.json``, keyed by the donor name shown on HCB.
+Its separate ``partners`` list recognizes sponsors without inventing cash gifts.
 """
 from __future__ import annotations
 
@@ -93,13 +94,22 @@ def fetch(slug):
     return cached, ("cache" if cached else "none")
 
 
-def load_config():
+def _load_config():
     try:
         payload = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    sponsors = payload.get("sponsors") if isinstance(payload, dict) else None
+    return payload if isinstance(payload, dict) else {}
+
+
+def load_config():
+    sponsors = _load_config().get("sponsors")
     return sponsors if isinstance(sponsors, dict) else {}
+
+
+def load_partners():
+    partners = _load_config().get("partners")
+    return partners if isinstance(partners, list) else []
 
 
 def _settings_for(name, config):
@@ -223,6 +233,61 @@ def _card(donor):
           {mark}
           <span class="donor-body">{name_html}</span>
         </li>"""
+
+
+def _partner_card(partner):
+    name = str(partner.get("display") or partner.get("name") or "").strip()
+    logo = str(partner.get("logo") or "").strip()
+    url = str(partner.get("url") or "").strip()
+    note = str(partner.get("note") or "").strip()
+    theme = "dark" if str(partner.get("theme") or "").strip().casefold() == "dark" else "light"
+
+    if logo:
+        media = (
+            f'<span class="partner-media partner-media--{theme}">'
+            f'<img class="partner-logo" src="{html.escape(logo, quote=True)}" '
+            'width="364" height="190" alt="" loading="lazy" decoding="async">'
+            "</span>"
+        )
+    else:
+        media = (
+            f'<span class="partner-media partner-media--{theme} partner-media--text" '
+            f'aria-hidden="true">{html.escape(_initials(name))}</span>'
+        )
+
+    body = f'<span class="partner-name">{html.escape(name)}</span>'
+    if note:
+        body += f'<span class="partner-note">{html.escape(note)}</span>'
+    body = f'<span class="partner-body">{body}</span>'
+
+    content = media + body
+    if url:
+        content = (
+            f'<a class="partner-link" href="{html.escape(url, quote=True)}" '
+            f'target="_blank" rel="noopener sponsored">{content}</a>'
+        )
+    else:
+        content = f'<span class="partner-link">{content}</span>'
+
+    return f'        <li class="partner-card">\n          {content}\n        </li>'
+
+
+def render_partners(partners):
+    """Render manual partner cards outside the live HCB refresh target.
+
+    Partners get their own plaque treatment because a logo, not a cash level,
+    is the main recognition. Their HTML is static, so js/donors.js never wipes it.
+    """
+    cards = []
+    for partner in partners:
+        if not isinstance(partner, dict) or partner.get("hide"):
+            continue
+        if not str(partner.get("name") or "").strip():
+            continue
+        cards.append(_partner_card(partner))
+    if not cards:
+        return ""
+    return '    <ul class="partner-grid">\n' + "\n".join(cards) + "\n    </ul>"
 
 
 def render_grid(donors, empty_text):

@@ -337,6 +337,16 @@
     });
   });
 
+  /* ---------- In-kind offers prefill the inquiry, not the payment form ---------- */
+  document.querySelectorAll("[data-support-type]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var support = document.getElementById("support-type");
+      var tier = document.getElementById("sponsor-tier");
+      if (support) support.value = link.getAttribute("data-support-type");
+      if (tier) tier.value = "Custom / in-kind";
+    });
+  });
+
   /* ---------- Donate buttons set the amount hint ---------- */
   var donateHint = document.querySelector("[data-donate-hint]");
   document.querySelectorAll("[data-donate-amount]").forEach(function (button) {

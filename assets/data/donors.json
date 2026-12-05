@@ -3,8 +3,9 @@
     "Sponsor display settings for the live donor wall on sponsors.html.",
     "Keys under \"sponsors\" match the donor name exactly as it appears on the Hack Club Bank ledger (case does not matter).",
     "display: name shown on the site. logo: image path under assets/img/sponsors/. url: website linked from the name.",
-    "tier: force Supporter, Partner, Builder, or Champion, for example an in-kind sponsor whose gifts do not match the amount.",
-    "hide: true removes the donor from the wall."
+    "tier: force Supporter, Partner, Builder, or Champion when a cash donor should be recognized at a different level than their total.",
+    "hide: true removes the donor from the wall.",
+    "partners: manually recognized team partners, independent of HCB gifts. Each entry has name and optional display, logo, url, note, theme (light or dark plaque), or hide. No cash amount or tier is implied."
   ],
   "_example": {
     "Acme Machine": {
@@ -14,5 +15,15 @@
       "tier": "Builder"
     }
   },
-  "sponsors": {}
+  "sponsors": {},
+  "partners": [
+    {
+      "name": "Intech Machine",
+      "display": "Intech Machine",
+      "logo": "assets/img/sponsors/intech-machine.webp",
+      "url": "https://www.intechmachine.com/",
+      "note": "Full-service machining & fabrication",
+      "theme": "dark"
+    }
+  ]
 }

@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://rvhsrobotics.com"
-ASSET_VERSION = "20261117-1"
+ASSET_VERSION = "20261205-3"
 
 # Cloudflare Email Routing addresses on rvhsrobotics.com. They all reach the
 # team; use the one that matches the topic so mail lands in the right place.

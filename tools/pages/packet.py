@@ -314,20 +314,17 @@ HTML = """<!DOCTYPE html>
 
     <div class="two" style="margin-top:16px;grid-template-columns:1fr 1fr">
       <div>
-        <p class="kicker">Other ways to help</p>
-        <h3>Cash is not the only way.</h3>
-        <ul style="display:grid;gap:4px;font-size:8px;margin-top:5px">
-          <li>&bull; Materials: aluminum, fasteners, filament, electronics</li>
-          <li>&bull; Services: machining, printing, photography, food</li>
-          <li>&bull; Expertise: mentoring, shop supervision, career talks</li>
-          <li>&bull; Access: a tour, a demo, or a real problem to solve</li>
-        </ul>
+        <p class="kicker">Materials &amp; in-kind partnerships</p>
+        <h3>Sponsor with what you do.</h3>
+        <p style="font-size:8px;margin-top:5px">Goods, services, expertise, discounts, access to resources, or another useful contribution. One-off, ongoing, and mixed partnerships are welcome.</p>
+        <p style="font-size:8px">Materials, equipment, printing, transport, mentoring, and space are examples, not a fixed list. Recognition is agreed individually.</p>
+        <p style="margin-top:5px;font-size:7px">Have an idea? Email <a href="mailto:partnerships@rvhsrobotics.com">partnerships@rvhsrobotics.com</a>.</p>
       </div>
       <div>
         <p class="kicker">Next steps</p>
         <ol class="next">
           <li><strong>Reach out.</strong> Email or call to tell us what you'd like to support.</li>
-          <li><strong>Pick a level.</strong> We'll confirm benefits and recognition details.</li>
+          <li><strong>Agree on the support.</strong> Pick a cash level or discuss an in-kind offer and recognition.</li>
           <li><strong>Get recognized.</strong> We'll coordinate logos, shirts, and the robot.</li>
         </ol>
       </div>
